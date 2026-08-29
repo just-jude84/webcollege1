@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebCollege · Nigeria Secondary Subjects</title>
+  <!-- Font Awesome Icons (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: #f9fafc;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* header / navbar */
+    .navbar {
+      background: white;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(4px);
+      background: rgba(255, 255, 255, 0.85);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.02);
+    }
+
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #0b3b5c;
+    }
+
+    .logo i {
+      color: #d4a11e;
+      font-size: 2rem;
+    }
+
+    .logo span {
+      background: #d4a11e;
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.1rem 0.7rem;
+      border-radius: 20px;
+      margin-left: 0.3rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #1e293b;
+      transition: 0.2s;
+      font-size: 1rem;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a:hover {
+      color: #d4a11e;
+      border-bottom-color: #d4a11e;
+    }
+
+    .btn-cta {
+      background: #0b3b5c;
+      color: white !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      border: none;
+      font-weight: 600;
+      transition: 0.2s;
+      border-bottom: none !important;
+    }
+
+    .btn-cta:hover {
+      background: #1a4f72;
+      transform: scale(1.02);
+      color: white !important;
+    }
+
+    /* hero */
+    .hero {
+      padding: 3rem 0 2.5rem;
+      background: linear-gradient(145deg, #ffffff 0%, #f2f6fa 100%);
+      border-radius: 0 0 40px 40px;
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .hero-text {
+      flex: 1 1 350px;
+    }
+
+    .hero-text h1 {
+      font-size: 2.7rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero-text h1 i {
+      color: #d4a11e;
+    }
+
+    .hero-text .highlight {
+      color: #0b3b5c;
+      background: #e7edf3;
+      padding: 0.1rem 0.6rem;
+      border-radius: 12px;
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      color: #334155;
+      margin-bottom: 2rem;
+      max-width: 500px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .hero-stats div {
+      background: white;
+      padding: 0.6rem 1.4rem;
+      border-radius: 60px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.02);
+      font-weight: 600;
+    }
+
+    .hero-stats i {
+      color: #d4a11e;
+      margin-right: 6px;
+    }
+
+    .hero-image {
+      flex: 1 1 300px;
+      background: #dce5ed;
+      border-radius: 40px;
+      padding: 0.5rem 1rem 1rem;
+      text-align: center;
+      background: linear-gradient(135deg, #eef3f7, #dce5ed);
+      box-shadow: 0 20px 30px -10px rgba(0,0,0,0.05);
+    }
+
+    .hero-image i {
+      font-size: 8rem;
+      color: #0b3b5c;
+      opacity: 0.8;
+    }
+
+    .hero-image p {
+      background: #0b3b5c;
+      color: white;
+      padding: 0.5rem;
+      border-radius: 40px;
+      font-weight: 500;
+      margin-top: 0.5rem;
+    }
+
+    /* section titles */
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 2.5rem 0 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-title i {
+      color: #d4a11e;
+      font-size: 2rem;
+    }
+
+    .section-desc {
+      color: #475569;
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+    }
+
+    /* cards grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 2rem;
+      margin: 1.5rem 0 2.5rem;
+    }
+
+    .card {
+      background: white;
+      padding: 1.8rem 1.5rem;
+      border-radius: 28px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.02);
+      transition: 0.25s ease;
+      border: 1px solid #f0f4f9;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: #d4a11e;
+      box-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.08);
+    }
+
+    .card i {
+      font-size: 2.5rem;
+      color: #0b3b5c;
+      background: #e7edf3;
+      padding: 0.6rem;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    .card .tag {
+      display: inline-block;
+      background: #d4a11e15;
+      color: #8a6a0e;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      margin-top: 0.8rem;
+      letter-spacing: 0.3px;
+    }
+
+    /* teacher / team */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .team-card {
+      background: white;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      border-radius: 30px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+      border: 1px solid #f0f4f9;
+    }
+
+    .team-card i {
+      font-size: 3.5rem;
+      color: #0b3b5c;
+      background: #eef3f7;
+      padding: 0.8rem;
+      border-radius: 60px;
+      margin-bottom: 0.5rem;
+    }
+
+    .team-card h4 {
+      font-size: 1.2rem;
+    }
+
+    .team-card p {
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+
+    .team-card .subject {
+      color: #d4a11e;
+      font-weight: 600;
+      font-size: 0.8rem;
+      background: #fef6e0;
+      display: inline-block;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+      margin-top: 0.5rem;
+    }
+
+    /* testimonial / motto */
+    .motto-box {
+      background: #0b3b5c;
+      color: white;
+      padding: 2.5rem 2rem;
+      border-radius: 40px;
+      margin: 3rem 0 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .motto-box h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+    }
+
+    .motto-box i {
+      color: #d4a11e;
+      font-size: 2.5rem;
+      margin-right: 0.5rem;
+    }
+
+    .motto-box .small {
+      font-size: 1rem;
+      opacity: 0.8;
+      max-width: 400px;
+    }
+
+    /* footer */
+    .footer {
+      background: #0b1e2b;
+      color: #cbd5e1;
+      padding: 2.5rem 0 1.5rem;
+      margin-top: 3rem;
+      border-radius: 40px 40px 0 0;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .footer-col h4 {
+      color: white;
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-col p, .footer-col a {
+      color: #94a3b8;
+      text-decoration: none;
+      display: block;
+      margin: 0.2rem 0;
+    }
+
+    .footer-col a:hover {
+      color: #d4a11e;
+    }
+
+    .footer-social i {
+      font-size: 1.5rem;
+      margin-right: 1rem;
+      color: #94a3b8;
+      transition: 0.2s;
+    }
+
+    .footer-social i:hover {
+      color: #d4a11e;
+      transform: scale(1.1);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #1e3a4b;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #64748b;
+    }
+
+    .footer-bottom i {
+      color: #d4a11e;
+    }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .navbar .container {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+      .nav-links {
+        justify-content: center;
+        gap: 1rem;
+      }
+      .hero-text h1 {
+        font-size: 2.2rem;
+      }
+      .hero-stats {
+        flex-wrap: wrap;
+        gap: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+  <div class="container">
+    <div class="logo">
+      <i class="fas fa-graduation-cap"></i> WebCollege <span>NG</span>
+    </div>
+    <div class="nav-links">
+      <a href="#subjects">Subjects</a>
+      <a href="#teachers">Teachers</a>
+      <a href="#about">About</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLScQr3t_l8x0pJWl6Wtemb9BJ8zbQEWKirBtoXMJiSKClm-r_Q/viewform?usp=dialog" class="btn-cta"><i class="fas fa-user-graduate"></i> Enroll now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <h1>
+        <i class="fas fa-book"></i> Master <br />
+        <span class="highlight">secondary school</span> <br /> subjects with ease
+      </h1>
+      <p>
+        <i class="fas fa-map-pin" style="color: #d4a11e;"></i> 
+        <strong>Nigeria</strong> · tailored for JSS & SSS students. 
+        Mathematics, English, Sciences & more.
+      </p>
+      <div class="hero-stats">
+        <div><i class="fas fa-users"></i> 4,200+ students</div>
+        <div><i class="fas fa-book-open"></i> 14 subjects</div>
+        <div><i class="fas fa-chalkboard-teacher"></i> 24+ teachers</div>
+      </div>
+      <p style="margin-top: 1.5rem; font-size: 1rem; background: #eef3f7; padding: 0.8rem 1.5rem; border-radius: 60px; display: inline-block;">
+        <i class="fas fa-play-circle" style="color: #d4a11e;"></i> Free trial · starts Sept 2026
+      </p>
+    </div>
+    <div class="hero-image">
+      <i class="fas fa-chalkboard"></i>
+      <p><i class="fas fa-robot"></i> Learn · Excel · Succeed</p>
+      <div style="display: flex; justify-content: center; gap: 0.8rem; margin-top: 0.8rem;">
+        <span style="background: #0b3b5c20; padding: 0.2rem 1rem; border-radius: 40px;">Math</span>
+        <span style="background: #0b3b5c20; padding: 0.2rem 1rem; border-radius: 40px;">English</span>
+        <span style="background: #0b3b5c20; padding: 0.2rem 1rem; border-radius: 40px;">Science</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Subjects -->
+<div class="container" id="subjects">
+  <div class="section-title">
+    <i class="fas fa-book-open"></i> Our subjects
+  </div>
+  <p class="section-desc">
+    Comprehensive curriculum aligned with the Nigerian secondary school syllabus.
+  </p>
+  <div class="card-grid">
+    <div class="card">
+      <i class="fas fa-calculator"></i>
+      <h3>Mathematics</h3>
+      <p>Algebra, geometry, statistics &amp; further maths for SSS.</p>
+      <span class="tag">Core</span>
+    </div>
+    <div class="card">
+      <i class="fas fa-language"></i>
+      <h3>English Language</h3>
+      <p>Grammar, essay writing, literature &amp; comprehension.</p>
+      <span class="tag">Core</span>
+    </div>
+    <div class="card">
+      <i class="fas fa-flask"></i>
+      <h3>Basic Science</h3>
+      <p>Physics, chemistry, biology integrated for JSS &amp; SSS.</p>
+      <span class="tag">Science</span>
+    </div>
+    <div class="card">
+      <i class="fas fa-globe-africa"></i>
+      <h3>Social Studies</h3>
+      <p>Government, history, civic education &amp; geography.</p>
+      <span class="tag">Arts</span>
+    </div>
+    <div class="card">
+      <i class="fas fa-microscope"></i>
+      <h3>Biology</h3>
+      <p>Cell, genetics, ecology &amp; human anatomy.</p>
+      <span class="tag">Science</span>
+    </div>
+    <div class="card">
+      <i class="fas fa-atom"></i>
+      <h3>Physics</h3>
+      <p>Mechanics, light, electricity &amp; modern physics.</p>
+      <span class="tag">Science</span>
+    </div>
+    <div class="card">
+      <i class="fas fa-chart-pie"></i>
+      <h3>Economics</h3>
+      <p>Micro &amp; macroeconomics, trade &amp; development.</p>
+      <span class="tag">Commercial</span>
+    </div>
+    <div class="card">
+      <i class="fas fa-balance-scale"></i>
+      <h3>Civic Education</h3>
+      <p>Constitution, rights, responsibilities &amp; national values.</p>
+      <span class="tag">Core</span>
+    </div>
+  </div>
+</div>
+
+<!-- Teachers -->
+<div class="container" id="teachers">
+  <div class="section-title">
+    <i class="fas fa-chalkboard-teacher"></i> Meet our teachers
+  </div>
+  <p class="section-desc">
+    Experienced educators from across Nigeria, dedicated to your success.
+  </p>
+  <div class="team-grid">
+    <div class="team-card">
+      <i class="fas fa-user-tie"></i>
+      <h4>Mr. Adebayo</h4>
+      <p>Mathematics · 12 years</p>
+      <span class="subject">Core maths</span>
+    </div>
+    <div class="team-card">
+      <i class="fas fa-user-graduate"></i>
+      <h4>Mrs. Ngozi</h4>
+      <p>English & Literature</p>
+      <span class="subject">Language</span>
+    </div>
+    <div class="team-card">
+      <i class="fas fa-user-astronaut"></i>
+      <h4>Dr. Chukwu</h4>
+      <p>Physics & Chemistry</p>
+      <span class="subject">Sciences</span>
+    </div>
+    <div class="team-card">
+      <i class="fas fa-user-nurse"></i>
+      <h4>Ms. Ebele</h4>
+      <p>Social Studies & Civic</p>
+      <span class="subject">Arts</span>
+    </div>
+  </div>
+</div>
+
+<!-- About + Motto -->
+<div class="container" id="about">
+  <div class="motto-box">
+    <div>
+      <h2><i class="fas fa-flag"></i> Learn, grow, excel.</h2>
+      <p class="small">
+        WebCollege provides high-quality, accessible education 
+        in all Nigerian secondary school subjects. Our goal is 
+        to help every student reach their full potential.
+      </p>
+    </div>
+    <div style="display: flex; gap: 1.5rem; align-items: center;">
+      <span><i class="fas fa-check-circle" style="color: #d4a11e;"></i> 100% online</span>
+      <span><i class="fas fa-check-circle" style="color: #d4a11e;"></i> Free starter</span>
+    </div>
+  </div>
+</div>
+
+<!-- Testimonial / extra -->
+<div class="container">
+  <div style="background: white; border-radius: 30px; padding: 1.8rem 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.02); border: 1px solid #eef3f7; margin-bottom: 1rem;">
+    <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+      <i class="fas fa-quote-left" style="font-size: 2rem; color: #d4a11e;"></i>
+      <p style="font-size: 1.1rem; font-style: italic; color: #1e293b;">
+        “WebCollege helped me understand difficult topics in Physics and Maths. My grades improved dramatically!”
+      </p>
+      <span style="font-weight: 600; background: #e7edf3; padding: 0.2rem 1.2rem; border-radius: 40px;">— Ibrahim, SS2</span>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-col">
+      <h4><i class="fas fa-graduation-cap" style="color: #d4a11e;"></i> WebCollege</h4>
+      <p>Empowering Nigeria's secondary school students.</p>
+      <p><i class="fas fa-map-marker-alt" style="color: #d4a11e;"></i> Lagos · Abuja · Port Harcourt</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick links</h4>
+      <a href="#subjects">Subjects</a>
+      <a href="#teachers">Teachers</a>
+      <a href="#">Admissions</a>
+      <a href="#">Blog</a>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <a href="#">Student portal</a>
+      <a href="#">Library</a>
+      <a href="#">Past questions</a>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <div class="footer-social">
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-twitter"></i>
+        <i class="fab fa-youtube"></i>
+        <i class="fab fa-whatsapp"></i>
+      </div>
+      <p style="margin-top: 0.5rem;"><i class="fas fa-envelope"></i> hello@webcollege.ng</p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>
+      <i class="fas fa-copyright"></i> 2026 WebCollege — built for Nigerian secondary students.
+      <span style="display: inline-block; margin-left: 0.8rem;"><i class="fas fa-heart" style="color: #d4a11e;"></i> education for all</span>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
